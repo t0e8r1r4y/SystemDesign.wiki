@@ -39,11 +39,11 @@
 <li>반환: HTTP 리디렉션 목적지가 될 원래 URL</li>
 </ul><br/>
 <h2>URL 리디렉션</h2>
-<p> ![](https://i.imgur.com/3I8mF6Y.png)</p>
+<p> <img src="https://i.imgur.com/3I8mF6Y.png" width="300"></p>
 <ul>
 <li>단축 URL을 받은 서버는, 단축URL을 원래 URL로 바꿔서 301 응답의 Location Header에 넣어서 반환한다.</li>
 </ul>
-<p> ![](https://i.imgur.com/5136C0U.png)</p>
+<p> <img src="https://i.imgur.com/5136C0U.png" width="500"></p>
 <ul>
 <li>유의사항
 <ul>
@@ -63,7 +63,7 @@
 </ul><br/>
 <h2>URL 단축</h2>
 <ul>
-<li>단축 URL을 <a href="http://www.tinyurl.com/%7BhashValue%7D">www.tinyurl.com/{hashValue}</a>  같은 형태로 나타날때, 중요한 것은 긴 URL을 이 HashValue로 대응시킬 해시 함수 fx를 찾는 일이다!
+<li>단축 URL을 www.tinyurl.com/{hashValue}  같은 형태로 나타날때, 중요한 것은 긴 URL을 이 HashValue로 대응시킬 해시 함수 fx를 찾는 일이다!
 <ul>
 <li>
 <p>요구사항</p>
@@ -88,7 +88,7 @@
 <li>개략적 설계시에는 모든 데이터를 해시 테이블에 두었지만, 이 방법은 유한하고 비싼 메모리를 쓰기 때문에 실제 시스템에서 쓰기는 곤란함.</li>
 <li>더 나은 방법은 &lt;단축URL, 원래 URL&gt;의 순서쌍을 관계형 데이터베이스에 저장하는 것.</li>
 </ul>
-<p> ![](https://i.imgur.com/XML3IJM.png)</p><br/>
+<p> <img src="https://i.imgur.com/XML3IJM.png" width="200"></p><br/>
 <h2>해시 함수</h2>
 <ul>
 <li>
@@ -106,7 +106,7 @@
 </li>
 <li>
 <p>Hash Value의 길이와 해시함수가 만들 수 있는 URL의 갯수 사이의 관계</p>
-<p>![](https://i.imgur.com/k1u5kAZ.png) </p>
+<p><img src="https://i.imgur.com/k1u5kAZ.png" width="300"> </p>
 <p>n=7이면 3.5조 개의 URL을 만들 수 있다.</p>
 </li>
 </ul>
@@ -116,7 +116,7 @@
 <ol>
 <li>해시 후 충돌 해소</li>
 </ol>
-<p>![](https://i.imgur.com/dVrKXA6.png)</p>
+<p><img src="https://i.imgur.com/dVrKXA6.png" width="400"></p>
 <ul>
 <li>
 <p>손쉬운 방법은 잘 알려진 해시 함수를 이용하는 것이나, 아래의 가장 짧은 해시값조차도 7보다 길다.</p>
@@ -126,7 +126,7 @@
 <ul>
 <li>“데이터베이스”를 활용할 수 있는데, 이 경우에는 오버헤드가 크다.</li>
 </ul>
-<p> ![](https://i.imgur.com/Old3vmm.png)</p>
+<p> <img src="https://i.imgur.com/Old3vmm.png" width="400"></p>
 <ul>
 <li>어떤 집합에 특정 원소가 있는지 검사할 수 있는, 확률론에 기초한 공간 효율이 좋은 “블룸필터”를 사용할 수도 있다.</li>
 </ul>
@@ -146,11 +146,11 @@
 <p>11157 (10) = 2 * 62^2 + 55 * 62^1 + 59 * 62^0 = [2, 55, 59] = [2, T, X] ⇒ 2TX (62)</p>
 </li>
 <li>
-<p>따라서 단축 URL은 <a href="https://tinyurl.com/2TX"><a href="https://tinyurl.com/2TX">https://tinyurl.com/2TX</a></a> 가 된다.</p>
+<p>따라서 단축 URL은 https://tinyurl.com/2TX 가 된다.</p>
 </li>
 <li>
 <p>두 접근법 비교</p>
-<p>![](https://i.imgur.com/SyO2dTp.png)</p>
+<p><img src="https://i.imgur.com/SyO2dTp.png" width="400"></p>
 </li>
 </ul>
 </li>
@@ -165,7 +165,7 @@
 </li>
 <li>
 <p>62진법 변환 기법을 사용해 설계한 예제</p>
-<p>![](https://i.imgur.com/nj6IfXm.png)</p>
+<p><img src="https://i.imgur.com/nj6IfXm.png" width="400"></p>
 <ol>
 <li>
 <p>입력으로 긴 URL 받음</p>
@@ -191,7 +191,7 @@
 <p>예시</p>
 <ul>
 <li>
-<p>입력된 URL: <a href="https://en.wikipedia.com/wiki/Systems_design">https://en.wikipedia.com/wiki/Systems_design</a></p>
+<p>입력된 URL: https://en.wikipedia.com/wiki/Systems_design</p>
 </li>
 <li>
 <p>이 URL에 대해 ID 생성기가 반환한 ID는 2009215674938</p>
@@ -219,7 +219,7 @@ ID | shortURL | longURL
 <ul>
 <li>
 <p>쓰기보다 읽기를 더 자주하는 시스템이라, &lt;단축 URL, 원래 URL&gt;의 쌍을 캐시해 저장하여 성능을 높임</p>
-<p>![](https://i.imgur.com/lE303Re.png)</p>
+<p><img src="https://i.imgur.com/lE303Re.png" width="400"></p>
 </li>
 <li>
 <p>로드밸런서의 동작 흐름을 요약하면,</p>
