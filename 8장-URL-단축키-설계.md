@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><h1>1단계 문제 이해 및 설계 범위 확정</h1>
 <blockquote>
-<p>시스템 설계 면접은 의된 결말을 갖지 않기 때문에, 질문을 통해 모호함을 줄이고 요구사항을 알아내야 한다.</p>
+<p>시스템 설계 면접은 의도된 결말을 갖지 않기 때문에, 질문을 통해 모호함을 줄이고 요구사항을 알아내야 한다.</p>
 </blockquote><br/>
 <h2>기본적 기능</h2>
 <ol>
@@ -38,6 +38,24 @@
 <li><em>GET /api/v1/shortUrl</em></li>
 <li>반환: HTTP 리디렉션 목적지가 될 원래 URL</li>
 </ul><br/>
+<h2>URL 단축</h2>
+<ul>
+<li>단축 URL을 www.tinyurl.com/{hashValue}  같은 형태로 나타날때, 중요한 것은 긴 URL을 이 HashValue로 대응시킬 해시 함수 fx를 찾는 일이다!
+<ul>
+<li>
+<p>요구사항</p>
+<ol>
+<li>
+<p>입력으로 주어진 긴 URL이 서로 다른 값이면 해시 값도 달라야 한다. 1:1 매칭이 되어야 함.</p>
+</li>
+<li>
+<p>계산된 해시 값은 원래 입력으로 주어졌던 긴 URL로 복원될 수 있어야 한다.</p>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul><br/>
 <h2>URL 리디렉션</h2>
 <p> <img src="https://i.imgur.com/3I8mF6Y.png" width="300"></p>
 <ul>
@@ -58,24 +76,6 @@
 <li>해시 테이블에 &lt;단축 URL, 원래 URL&gt;의 쌍을 저장</li>
 <li>원래 URL = hashTable.get(단축 URL)</li>
 <li>301 또는 302 응답 Location 헤더에 원래 URL을 넣은 후 전송</li>
-</ul>
-</li>
-</ul><br/>
-<h2>URL 단축</h2>
-<ul>
-<li>단축 URL을 www.tinyurl.com/{hashValue}  같은 형태로 나타날때, 중요한 것은 긴 URL을 이 HashValue로 대응시킬 해시 함수 fx를 찾는 일이다!
-<ul>
-<li>
-<p>요구사항</p>
-<ol>
-<li>
-<p>입력으로 주어진 긴 URL이 서로 다른 값이면 해시 값도 달라야 한다. 1:1 매칭이 되어야 함.</p>
-</li>
-<li>
-<p>계산된 해시 값은 원래 입력으로 주어졌던 긴 URL로 복원될 수 있어야 한다.</p>
-</li>
-</ol>
-</li>
 </ul>
 </li>
 </ul><br/><br/>
